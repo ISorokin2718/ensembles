@@ -1,0 +1,16 @@
+.git
+.venv
+.env
+runs
+__pycache__
+**/__pycache__
+.pytest_cache
+experiments
+tests
+report.pdf
+
+data
+checks
+docs
+*.ipynb
+*.tex
