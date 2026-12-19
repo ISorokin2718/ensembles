@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+runs/
+*.aux
+*.log
+*.xdv
+
+.ipynb_checkpoints/
+report.out
