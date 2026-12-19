@@ -1,0 +1,30 @@
+services:
+  backend:
+    build: .
+    image: ${ENSEMBLES_IMAGE:-docker.io/isorokin2718/ensembles:latest}
+    ports:
+      - "8000:8000"
+    environment:
+      RUNS_DIR: /app/runs
+    volumes:
+      - ensemble-runs:/app/runs
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/existing_experiments/', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  frontend:
+    image: ${ENSEMBLES_IMAGE:-docker.io/isorokin2718/ensembles:latest}
+    pull_policy: never
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "8501:8501"
+    environment:
+      BASE_URL: http://backend:8000
+    command: ["python", "-m", "streamlit", "run", "ui.py", "--server.address=0.0.0.0", "--server.port=8501"]
+
+volumes:
+  ensemble-runs:
