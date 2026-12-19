@@ -1,0 +1,17 @@
+{
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "numpy": "2.2.6",
+  "data_sha256": "d0875baa0251b21d4bdc9d2ae940a4fe0bb6009824f23dd0e2a5b2bf04557b7e",
+  "train_rows": 17281,
+  "validation_rows": 4332,
+  "features": 18,
+  "split_seed": 317,
+  "model_seeds": [
+    317,
+    318,
+    319
+  ],
+  "tree_class": "sklearn.tree.DecisionTreeRegressor",
+  "scikit-learn": "1.6.1"
+}
