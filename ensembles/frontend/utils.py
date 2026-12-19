@@ -5,7 +5,9 @@ from ensembles.backend.schemas import ConvergenceHistoryResponse
 
 
 def plot_learning_curves(convergence_history: ConvergenceHistoryResponse):
+    """Plot RMSLE for the training and validation samples."""
     df = pd.DataFrame(convergence_history.model_dump())
+    df.index = pd.RangeIndex(1, len(df) + 1)
     df_melted = df.reset_index().melt(
         id_vars=["index"],
         value_vars=["train", "val"],
